@@ -1,0 +1,54 @@
+================================================================================
+  BLOOMLIST BACKEND — DEPLOY TO RENDER.COM
+================================================================================
+
+STEP 1 — Push to GitHub
+────────────────────────
+  cd bloomlist-backend   (or wherever your backend folder is)
+  git init
+  git add .
+  git commit -m "BloomList API - ready for deployment"
+
+  → Create a PRIVATE repo on GitHub called: bloomlist-backend
+  → Then:
+  git remote add origin https://github.com/YOUR_USERNAME/bloomlist-backend.git
+  git push -u origin main
+
+STEP 2 — Deploy on Render.com
+────────────────────────────────
+  a. Go to https://render.com → Dashboard → New → Web Service
+  b. Connect your GitHub account
+  c. Select the bloomlist-backend repo
+  d. Fill in settings:
+     → Name:           bloomlist-api
+     → Runtime:        Node
+     → Build Command:  npm install
+     → Start Command:  node server.js
+     → Plan:           Free
+  e. Add Environment Variables:
+     → MONGO_URI    = (your MongoDB Atlas connection string)
+     → JWT_SECRET   = (copy from your .env file)
+     → SPECIAL_EMAIL = janivishwa05@gmail.com
+  f. Click "Create Web Service"
+  g. Wait for deploy (2-3 minutes)
+
+STEP 3 — Verify
+─────────────────
+  Your API URL will be: https://bloomlist-api.onrender.com
+  (or similar — check the Render dashboard for your exact URL)
+
+  Test in browser: https://bloomlist-api.onrender.com
+  Should return: { "status": "BloomList API running" }
+
+NOTE: Free tier on Render spins down after 15 min of inactivity.
+      First request after sleep takes ~30 seconds to wake up.
+      This is fine for a personal gift app.
+
+STEP 4 — Give the URL to Claude Code
+──────────────────────────────────────
+  Once deployed, tell Claude Code your Render URL so it can be
+  set in the Flutter app's api_config.dart:
+
+    ApiConfig.baseUrl = 'https://YOUR-RENDER-URL.onrender.com'
+
+================================================================================
